@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  
+  /* Light Theme - Professional Clean Palette */
+  /* Primary: Rich Indigo - Trust, clarity, action */
+  --primary: oklch(0.25 0.08 255 / 1);
+  --primary-foreground: oklch(1 0 0);
+  
+  /* Secondary: Warm Stone - Subtle sophistication */
+  --secondary: oklch(0.97 0.01 30 / 1);
+  --secondary-foreground: oklch(0.22 0.03 30 / 1);
+  
+  /* Accent: Vibrant Teal - Fresh, modern */
+  --accent: oklch(0.55 0.12 175 / 1);
+  --accent-foreground: oklch(1 0 0);
+  
+  /* Background: Soft off-white */
+  --background: oklch(0.99 0.005 30 / 1);
+  --foreground: oklch(0.18 0.02 30 / 1);
+  
+  /* Card: Clean white with depth */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.02 30 / 1);
+  
+  /* Popover: White surface */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.02 30 / 1);
+  
+  /* Muted: Soft grays */
+  --muted: oklch(0.96 0.008 30 / 1);
+  --muted-foreground: oklch(0.5 0.015 30 / 1);
+  
+  /* Destructive: Clear red */
+  --destructive: oklch(0.55 0.16 25 / 1);
+  
+  /* Border: Light refined */
+  --border: oklch(0.92 0.01 30 / 1);
+  --input: oklch(0.92 0.01 30 / 1);
+  --ring: oklch(0.6 0.12 195 / 1);
+  
+  /* Sidebar: Light professional */
+  --sidebar: oklch(0.98 0.008 30 / 1);
+  --sidebar-foreground: oklch(0.18 0.02 30 / 1);
+  --sidebar-primary: oklch(0.25 0.08 255 / 1);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.015 30 / 1);
+  --sidebar-accent-foreground: oklch(0.18 0.02 30 / 1);
+  --sidebar-border: oklch(0.92 0.01 30 / 1);
+  --sidebar-ring: oklch(0.6 0.12 195 / 1);
+  
+  /* Charts - Fresh palette */
+  --chart-1: oklch(0.25 0.08 255 / 1);
+  --chart-2: oklch(0.55 0.12 175 / 1);
+  --chart-3: oklch(0.65 0.1 150 / 1);
+  --chart-4: oklch(0.72 0.08 140 / 1);
+  --chart-5: oklch(0.38 0.1 280 / 1);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Smooth transitions */
+  button, a, input, select, textarea {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  /* Focus states */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/50;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer utilities {
+  .container-content {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-heading {
+    @apply text-3xl font-semibold tracking-tight text-foreground;
+  }
+  
+  .card-elevated {
+    @apply shadow-sm border-border/50 hover:shadow-md hover:border-primary/20 transition-all duration-200;
+  }
+  
+  /* Gradient backgrounds */
+  .bg-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primary/80;
+  }
+  
+  .bg-pattern {
+    background-image: radial-gradient(circle at 1px 1px, oklch(0.9 0.01 30 / 1) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  
+  /* Glass effect */
+  .glass {
+    @apply bg-white/70 backdrop-blur-sm border border-white/20;
+  }
+  
+  /* Animated gradient */
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+  
+  @keyframes gradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Table improvements */
+  .table-striped tbody tr:nth-child(even) {
+    @apply bg-muted/30;
+  }
+  
+  /* Skeleton shimmer */
+  .animate-shimmer {
+    background: linear-gradient(90deg, oklch(0.96 0.01 30 / 1) 0%, oklch(0.94 0.015 30 / 1) 50%, oklch(0.96 0.01 30 / 1) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+}
