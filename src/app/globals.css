@@ -110,17 +110,33 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  
-  /* Smooth transitions */
-  button, a, input, select, textarea {
-    @apply transition-all duration-200 ease-out;
-  }
-  
+
   /* Focus states */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
-  
+
+  /* Button press feedback - Emil: buttons must feel responsive */
+  button:not(:disabled) {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+                background-color 150ms ease,
+                box-shadow 200ms ease-out,
+                color 150ms ease;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  /* Link transitions - specify properties, not all */
+  a {
+    transition: color 150ms ease, opacity 150ms ease;
+  }
+
+  /* Input focus transitions */
+  input, select, textarea {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 6px;
@@ -135,61 +151,171 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-muted-foreground/40;
   }
+
+  /* Reduced motion - Emil: animations can cause motion sickness */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer utilities {
   .container-content {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
-  
+
   .section-heading {
     @apply text-3xl font-semibold tracking-tight text-foreground;
   }
-  
+
+  /* Card with specific property transitions - Emil: avoid transition: all */
   .card-elevated {
-    @apply shadow-sm border-border/50 hover:shadow-md hover:border-primary/20 transition-all duration-200;
+    @apply shadow-sm border-border/50;
+    transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1),
+                box-shadow 200ms ease-out,
+                border-color 200ms ease;
   }
-  
+  @media (hover: hover) and (pointer: fine) {
+    .card-elevated:hover {
+      @apply shadow-md border-primary/20;
+      transform: translateY(-2px);
+    }
+  }
+
   /* Gradient backgrounds */
   .bg-gradient-primary {
     @apply bg-gradient-to-r from-primary to-primary/80;
   }
-  
+
   .bg-pattern {
     background-image: radial-gradient(circle at 1px 1px, oklch(0.9 0.01 30 / 1) 1px, transparent 0);
     background-size: 24px 24px;
   }
-  
+
   /* Glass effect */
   .glass {
     @apply bg-white/70 backdrop-blur-sm border border-white/20;
   }
-  
+
   /* Animated gradient */
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient 8s ease infinite;
   }
-  
+
   @keyframes gradient {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
   }
-  
+
   /* Table improvements */
   .table-striped tbody tr:nth-child(even) {
     @apply bg-muted/30;
   }
-  
+
   /* Skeleton shimmer */
   .animate-shimmer {
     background: linear-gradient(90deg, oklch(0.96 0.01 30 / 1) 0%, oklch(0.94 0.015 30 / 1) 50%, oklch(0.96 0.01 30 / 1) 100%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
   }
-  
+
   @keyframes shimmer {
     0% { background-position: -200% 0; }
     100% { background-position: 200% 0; }
+  }
+
+  /* Stagger entrance animation - Emil: nothing appears from nothing */
+  .animate-enter {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: enterUp 350ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes enterUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Stagger delays */
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 60ms; }
+  .stagger-3 { animation-delay: 120ms; }
+  .stagger-4 { animation-delay: 180ms; }
+  .stagger-5 { animation-delay: 240ms; }
+
+  /* Fade in - simple opacity entrance */
+  .animate-fade-in {
+    animation: fadeIn 300ms ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Scale entrance (for popovers/dropdowns) - Emil: scale from 0.95 not 0 */
+  .animate-scale-in {
+    animation: scaleIn 200ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Subtle pulse for status indicators - not distracting */
+  .animate-subtle-pulse {
+    animation: subtlePulse 2s ease-in-out infinite;
+  }
+
+  @keyframes subtlePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Table row hover */
+  .table-row-hover {
+    transition: background-color 100ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .table-row-hover:hover {
+      @apply bg-muted/40;
+    }
+  }
+
+  /* Card hover effects - Emil: guard hover with media query */
+  @media (hover: hover) and (pointer: fine) {
+    .card-elevated:hover .card-icon {
+      transform: scale(1.08);
+    }
+    .card-elevated:hover .card-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Dropzone states */
+  .dropzone {
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  .dropzone-active {
+    border-color: oklch(0.55 0.12 255 / 1);
+    background-color: oklch(0.55 0.12 255 / 0.05);
+  }
+
+  /* Dropdown origin-aware - Emil: popovers should scale from trigger */
+  [data-radix-popper-content-wrapper] {
+    transform-origin: var(--radix-popover-content-transform-origin, var(--radix-dropdown-menu-content-transform-origin));
   }
 }

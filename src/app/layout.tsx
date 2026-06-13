@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
-import Navbar from "@/components/Navbar";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const inter = Inter({
   variable: "--font-geist-sans",
@@ -29,14 +29,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} antialiased bg-background text-foreground min-h-screen`}>
-        <div className="min-h-screen bg-background bg-pattern">
-          <Navbar />
-          <main className="container-content py-2">
-            {children}
-          </main>
-        </div>
+    <html lang="en" data-theme="light">
+      <body className={`${inter.variable} antialiased bg-gray-50 text-gray-900 min-h-screen`}>
+        <LayoutWrapper>
+          {children}
+        </LayoutWrapper>
         <Toaster />
       </body>
     </html>
